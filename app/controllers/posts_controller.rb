@@ -19,6 +19,11 @@ class PostsController < ApplicationController
   def edit
   end
 
+  def recent
+    @posts = Post.order(created_at: :desc).limit(5)
+    render :index
+  end
+
   # POST /posts or /posts.json
   def create
     @post = Post.new(post_params)
